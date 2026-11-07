@@ -5,8 +5,11 @@ Spec: docs/superpowers/specs/2026-11-05-codecompass-design.md (present, binding 
 Python interpreter for tests: /opt/homebrew/bin/python3.10 (3.10.22); system python3 is 3.9.6 (no pytest)
 
 ## Task status
-- Task 1 (scaffolding/packaging): DONE — commit 6ce01a7. Test tests/test_config.py::test_settings_defaults PASS (with python3.10). MANAGER REVIEW: config.py/__init__.py/pyproject.toml/test_config.py all match brief verbatim. APPROVED.
-- Task 2: pending
+- Task 1 (scaffolding/packaging): DONE — commit 6ce01a7. Test tests/test_config.py::test_settings_defaults PASS. MANAGER REVIEW: APPROVED.
+- Task 2 (AST indexer core): DONE — commit 9ed5196. Tests test_parser.py (3) PASS. MANAGER REVIEW: APPROVED.
+- Task 3 (graph + incremental indexer): DONE — commit c7386ad. Tests test_indexer.py (4) PASS. MANAGER REVIEW: APPROVED.
+- Task 4 (query engine): DONE — commit. Tests test_query.py (2) PASS. MANAGER REVIEW: APPROVED.
+- Task 5: pending
 - Task 3: pending
 - Task 4: pending
 - Task 5: pending
