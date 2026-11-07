@@ -13,6 +13,7 @@ import fcntl
 import hashlib
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -99,8 +100,16 @@ class Indexer:
         self.lock_path = self.index_dir / "index.lock"
         self.state: dict[str, str] = self._load_json(self.state_path, {})
         self.chunks: list[CodeChunk] = self._load_chunks()
-        self._lock_file = self.lock_path.open("a+")
-        fcntl.flock(self._lock_file, fcntl.LOCK_EX)
+
+    @contextmanager
+    def _lock(self):
+        """Acquire the exclusive index lock for the duration of one operation."""
+        with self.lock_path.open("a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
 
     # ---------------- persistence ----------------
 
@@ -165,6 +174,10 @@ class Indexer:
 
     def index_repo(self) -> dict[str, int]:
         """Full (re)index of the whole repo."""
+        with self._lock():
+            return self._index_repo_unlocked()
+
+    def _index_repo_unlocked(self) -> dict[str, int]:
         repo = Path(self.settings.repo_path)
         files = 0
         chunks = 0
@@ -203,6 +216,10 @@ class Indexer:
 
     def incremental_index(self) -> dict[str, int]:
         """Re-index only files whose hash changed since last run."""
+        with self._lock():
+            return self._incremental_index_unlocked()
+
+    def _incremental_index_unlocked(self) -> dict[str, int]:
         repo = Path(self.settings.repo_path)
         changed: list[Path] = []
         current: dict[str, str] = {}
@@ -252,6 +269,10 @@ class Indexer:
         Scores each chunk by how many distinct query words appear (case
         insensitive) in its code, then returns the top_k.
         """
+        with self._lock():
+            return self._search_unlocked(query, top_k)
+
+    def _search_unlocked(self, query: str, top_k: int = 10) -> list[CodeChunk]:
         words = [w for w in query.lower().split() if w]
         if not words or not self.chunks:
             return []
