@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.scripts]
-codecompass = "codecompass.cli:app"
+codecompass = "codecompass.cli:main"
 codecompass-mcp = "codecompass.mcp.server:main"
 
 [tool.setuptools.packages.find]
