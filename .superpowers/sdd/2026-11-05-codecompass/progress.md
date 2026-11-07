@@ -10,7 +10,7 @@ Python interpreter for tests: /opt/homebrew/bin/python3.10 (3.10.22); system pyt
 - Task 3 (graph + incremental indexer): DONE — commit c7386ad. Tests test_indexer.py (4) PASS. MANAGER REVIEW: APPROVED.
 - Task 4 (query engine): DONE — commit f29c849. Tests test_query.py (2) PASS. MANAGER REVIEW: APPROVED.
 - Task 5 (docs generator): DONE — commit fb922f1. Tests test_docsgen.py (2) PASS. MANAGER REVIEW: APPROVED.
-- Task 6 (impact + dead-code): pending
+- Task 6 (impact + dead-code): DONE — commit 3ae98bd. Tests test_impact.py (2) PASS. Full suite 14 PASS. MANAGER REVIEW: APPROVED.
 - Task 7 (MCP server): pending
 - Task 8 (CLI): pending
 - Task 9 (QA edge-case tests): pending
