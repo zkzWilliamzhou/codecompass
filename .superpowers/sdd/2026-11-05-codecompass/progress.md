@@ -13,7 +13,8 @@ Python interpreter for tests: /opt/homebrew/bin/python3.10 (3.10.22); system pyt
 - Task 6 (impact + dead-code): DONE — commit 3ae98bd. Tests test_impact.py (2) PASS. Full suite 14 PASS. MANAGER REVIEW: APPROVED.
 - Task 7 (MCP server): DONE — commit ba349d8. Tests test_mcp.py (3) PASS. Full suite 17 PASS. MANAGER REVIEW: APPROVED.
 - Task 8 (CLI): DONE — commit efc548c. Tests test_cli.py (3) PASS. Full suite 20 PASS. MANAGER REVIEW: APPROVED.
-- Task 9 (QA edge-case tests): in progress
+- Task 9 (QA edge-case tests): DONE — commit 61f1a0f + fix. Full suite 24 PASS. Review focus covered: empty repo, unsupported language, large file, many-callers impact, concurrency lock. MANAGER REVIEW: APPROVED.
+- Task 10 (8 examination rounds): in progress
 - Task 8 (CLI): pending
 - Task 9 (QA edge-case tests): pending
 - Task 10 (8 examination rounds): pending
