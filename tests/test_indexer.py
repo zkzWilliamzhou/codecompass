@@ -104,10 +104,25 @@ def test_concurrent_index_runs_do_not_hang_or_corrupt():
 def test_incremental_picks_up_new_file():
     with tempfile.TemporaryDirectory() as d:
         repo = Path(d)
-        settings = Settings(repo_path=repo)
+        settings = Settings(repo_path=repo, index_dir=str(Path(d) / ".index"))
         idx = Indexer(settings)
         first = idx.index_repo()
         assert first == {"files": 0, "chunks": 0}
         (repo / "new.py").write_text("def newfn():\n    return 1\n")
         second = idx.incremental_index()
         assert second == {"files": 1, "chunks": 2}
+
+
+def test_incremental_removes_deleted_file_chunks():
+    with tempfile.TemporaryDirectory() as d:
+        repo = Path(d)
+        (repo / "a.py").write_text("def a():\n    return 1\n")
+        (repo / "b.py").write_text("def b():\n    return 2\n")
+        settings = Settings(repo_path=d, index_dir=str(Path(d) / ".index"))
+        idx = Indexer(settings)
+        first = idx.index_repo()
+        assert first == {"files": 2, "chunks": 4}
+        (repo / "b.py").unlink()
+        second = idx.incremental_index()
+        assert second == {"files": 0, "chunks": 0}
+        assert not any(c.file_path.endswith("b.py") for c in idx.chunks)

@@ -10,6 +10,12 @@ def test_cli_index_command_returns_zero_and_files():
     assert "files" in result.output
 
 
+def test_cli_index_bad_repo_errors():
+    result = app(["index", "--repo-path", "/nonexistent/path/xyz"])
+    assert result.exit_code == 1
+    assert "error" in result.output.lower()
+
+
 def test_cli_ask_unindexed():
     import tempfile
     result = app(["ask", "--repo-path", tempfile.mkdtemp(), "where is add?"])

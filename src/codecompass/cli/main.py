@@ -95,6 +95,9 @@ class App:
 
     def _cmd_index(self, args) -> Result:
         settings = self._settings(args.repo_path, args.index_dir)
+        repo = Path(settings.repo_path)
+        if not repo.is_dir():
+            return Result(1, f"error: repository path is not a directory: {repo}")
         idx = Indexer(settings)
         res = idx.index_repo()
         return Result(0, json.dumps(res))

@@ -258,6 +258,11 @@ class Indexer:
             files += 1
             chunks += len(file_chunks)
 
+        # drop chunks for files that existed before but are now gone
+        removed = set(self.state) - set(current)
+        if removed:
+            self.chunks = [c for c in self.chunks if c.file_path not in removed]
+
         graph = build_graph(self.chunks)
         self.state = current
         self._persist(self.chunks, graph)
