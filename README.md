@@ -1,5 +1,7 @@
 # codecompass
 
+> **Install note (2026-12-03):** this project is not yet published to npm/PyPI. Install directly from GitHub until the first registry release.
+
 **Local-first AI codebase architect.** Index your repository once, then ask natural-language questions about it, generate living architecture docs, run impact analysis, and detect dead code — all offline, nothing uploaded. Exposes an MCP server so your other AI assistants can query your own code privately.
 
 [![PyPI](https://img.shields.io/pypi/v/codecompass.svg)](https://pypi.org/project/codecompass/)
@@ -40,7 +42,7 @@ There was no **local-first, self-hosted, AI-powered codebase architect** — unt
 ## Install
 
 ```bash
-pip install codecompass
+pip install "git+https://github.com/zkzWilliamzhou/codecompass.git"
 ```
 
 Requires Python 3.10+. Optional heavy ML deps (`sentence-transformers`, `chromadb`) are used when available; codecompass falls back to dependency-free keyword search and works offline either way.
