@@ -4,7 +4,6 @@
 
 **Local-first AI codebase architect.** Index your repository once, then ask natural-language questions about it, generate living architecture docs, run impact analysis, and detect dead code — all offline, nothing uploaded. Exposes an MCP server so your other AI assistants can query your own code privately.
 
-[![PyPI](https://img.shields.io/pypi/v/codecompass.svg)](https://pypi.org/project/codecompass/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-26%20passing-brightgreen)](tests/)
